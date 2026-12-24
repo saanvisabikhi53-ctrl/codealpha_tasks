@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Eventora</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff4f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .login-box {
+            background: white;
+            width: 100%;
+            max-width: 430px;
+            padding: 38px;
+            border-radius: 14px;
+            border-top: 6px solid #a5002d;
+            box-shadow: 0 5px 25px rgba(70, 0, 20, 0.12);
+        }
+
+        h1 {
+            color: #8b001f;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        form p {
+            margin-bottom: 18px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 7px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+        }
+
+        ul.errorlist {
+            color: #b00032;
+            font-size: 13px;
+            margin: 8px 0;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background: #a5002d;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #76001b;
+        }
+
+        .signup-link {
+            text-align: center;
+            margin-top: 22px;
+            color: #555;
+        }
+
+        a {
+            color: #a5002d;
+            font-weight: bold;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-box">
+
+    <h1>Welcome Back!</h1>
+
+    <p class="subtitle">Login to continue exploring Eventora.</p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Login</button>
+    </form>
+
+    <p class="signup-link">
+        Don't have an account?
+        <a href="{% url 'signup' %}">Create Account</a>
+    </p>
+
+</div>
+
+</body>
+</html>

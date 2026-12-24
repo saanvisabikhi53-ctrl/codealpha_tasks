@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+
+    <style>
+        #searchInput {
+    width: 100%;
+    padding: 12px;
+    margin: 15px 0;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+.total {
+    color: #8B1E3F;
+    font-weight: bold;
+}
+        body {
+            font-family: Arial, sans-serif;
+            background: #FFF0F3;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        h1 {
+            color: #8B1E3F;
+            text-align: center;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background: #8B1E3F;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #FFF0F3;
+        }
+
+        .logout {
+            display: inline-block;
+            background: #8B1E3F;
+            color: white;
+            padding: 10px 18px;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .empty {
+            text-align: center;
+            color: #666;
+        }
+
+.stats-card {
+    background: linear-gradient(135deg, #8B0000, #DC143C);
+    color: white;
+    width: 220px;
+    padding: 22px;
+    border-radius: 12px;
+    text-align: center;
+    margin: 20px 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.stats-card h2 {
+    font-size: 36px;
+    margin: 0;
+}
+
+.stats-card p {
+    font-size: 16px;
+    margin: 8px 0 0;
+}
+
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <h1>Admin Dashboard</h1>
+        <h3>Registered Participants</h3>
+
+<div class="stats-card">
+    <h2>{{ total_registrations }}</h2>
+    <p>Total Registrations</p>
+</div>
+
+<input
+    type="text"
+    id="searchInput"
+    placeholder="Search by name or email..."
+    onkeyup="searchParticipants()"
+>
+
+        
+<table>
+    <tr>
+        <th>S. No.</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Action</th>
+    </tr>
+
+    {% for person in registrations %}
+    <tr>
+        <td>{{ loop.index }}</td>
+        <td>{{ person.name }}</td>
+        <td>{{ person.email }}</td>
+        <td>{{ person.phone }}</td>
+        <td>
+            <form method="POST" action="{{ url_for('delete_registration', registration_id=person.id) }}"
+                  onsubmit="return confirm('Are you sure you want to delete this registration?');">
+                <button type="submit" class="delete-btn">Delete</button>
+            </form>
+        </td>
+    </tr>
+    {% else %}
+    <tr>
+        <td colspan="5" class="empty">
+            No registrations found.
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+
+        <br>
+        <a href="/logout" class="logout">Logout</a>
+
+    </div>
+    <script>
+    function searchParticipants() {
+        let input = document.getElementById("searchInput")
+            .value.toLowerCase();
+
+        let rows = document.querySelectorAll("table tr");
+
+        rows.forEach((row, index) => {
+            if (index === 0) return;
+
+            let name = row.cells[1]?.textContent.toLowerCase() || "";
+            let email = row.cells[2]?.textContent.toLowerCase() || "";
+
+            row.style.display =
+                name.includes(input) || email.includes(input)
+                ? ""
+                : "none";
+        });
+    }
+</script>
+</body>
+</html>

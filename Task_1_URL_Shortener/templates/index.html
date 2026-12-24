@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeAlpha URL Shortener</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #8B1E3F, #C2184B);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 450px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        p {
+            color: #666;
+        }
+
+        input {
+            width: 90%;
+            padding: 13px;
+            margin: 15px 0;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        button {
+            background:#8B1E3F;
+            color: white;
+            border: none;
+            padding: 13px 25px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #6D1532;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 12px;
+            background: #FFF0F3;
+            border-radius: 7px;
+            overflow-wrap: anywhere;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>URL Shortener</h1>
+
+        <p>Convert your long URLs into short links!</p>
+
+        <form method="POST" action="/shorten">
+            <input
+                type="url"
+                name="original_url"
+                placeholder="Enter your long URL here"
+                required
+            >
+
+            <br>
+
+            <button type="submit">Shorten URL</button>
+        </form>
+        {% if error %}
+        <p style="color: red;">{{ error }}</p>
+        {% endif %}
+
+       
+{% if short_url %}
+<div class="result">
+    <p>Your shortened URL:</p>
+
+    <a href="{{ short_url }}" target="_blank" id="shortLink">
+        {{ short_url }}
+    </a>
+
+    <br><br>
+
+    <button type="button" onclick="copyURL()">
+        Copy URL
+    </button>
+
+    <p id="copyMessage"></p>
+</div>
+
+<script>
+function copyURL() {
+    const url = document.getElementById("shortLink").href;
+
+    navigator.clipboard.writeText(url).then(function() {
+        document.getElementById("copyMessage").innerText =
+            "URL copied successfully!";
+    });
+}
+</script>
+{% endif %}
+<h2>URL History</h2>
+
+{% if urls %}
+    {% for url in urls %}
+        <div class="result">
+            <p><strong>Original URL:</strong></p>
+            <a href="{{ url[0] }}" target="_blank">
+                {{ url[0] }}
+            </a>
+
+            <p><strong>Short URL:</strong></p>
+            <a href="{{ request.host_url }}{{ url[1] }}" target="_blank">
+                {{ request.host_url }}{{ url[1] }}
+            </a>
+        </div>
+    {% endfor %}
+{% else %}
+    <p>No URLs shortened yet.</p>
+{% endif %}
+
+    </div>
+
+    </body>
+    </html>

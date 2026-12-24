@@ -1,0 +1,91 @@
+
+/* =================================
+   EVENTORA - CHERRY RED ADMIN THEME
+   ================================= */
+
+:root {
+    --primary: #8b001f;
+    --secondary: #a3002b;
+    --accent: #c21845;
+    --primary-fg: #ffffff;
+}
+
+/* Main Header */
+#header {
+    background: #8b001f !important;
+    color: white !important;
+}
+
+#branding h1,
+#branding h1 a {
+    color: white !important;
+    font-weight: 700;
+}
+
+/* Overall Background */
+body {
+    background: #fff8f8;
+}
+
+/* Breadcrumbs */
+div.breadcrumbs {
+    background: #a3002b !important;
+    color: white;
+}
+
+div.breadcrumbs a {
+    color: white !important;
+}
+
+/* Links */
+a:link,
+a:visited {
+    color: #8b001f;
+}
+
+a:hover {
+    color: #c21845;
+}
+
+/* Buttons */
+.button,
+input[type="submit"],
+input[type="button"],
+.submit-row input,
+a.button {
+    background: #8b001f !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 6px;
+    padding: 8px 14px;
+}
+
+.button:hover,
+input[type="submit"]:hover,
+.submit-row input:hover {
+    background: #a3002b !important;
+}
+
+/* Module Headings */
+.module h2,
+.module caption,
+.inline-group h2 {
+    background: #8b001f !important;
+    color: white !important;
+}
+
+/* Table Headers */
+#result_list thead th {
+    background: #8b001f;
+    color: white;
+}
+
+/* Alternate Table Rows */
+#result_list tbody tr:nth-child(even) {
+    background: #fff1f3;
+}
+
+/* Login Page */
+.login {
+    background: #fff8f8;
+}

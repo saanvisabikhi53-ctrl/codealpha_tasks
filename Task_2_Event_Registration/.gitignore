@@ -1,0 +1,8 @@
+venv/
+__pycache__/
+*.pyc
+events.db
+events_backup.db
+.env
+.vscode/
+*.sqlite3
